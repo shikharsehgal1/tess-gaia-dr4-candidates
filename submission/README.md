@@ -2,11 +2,10 @@
 
 All of this has to be done by you under your own name and accounts. Nothing has been submitted anywhere.
 
-## A. Eclipsing binary → VSX (quick and needs no paper)
-1. Make an AAVSO account at https://www.aavso.org.
-2. VSX → "Submit new variable". Copy the fields from `VSX_submissions.md` #1 (Gaia DR3 5541659309756263168 / TIC 182469270).
-3. Optionally submit #2 (TIC 281650488) as well. Its evidence is weaker, and it is marked EA:.
-4. Optionally email the TESS EB catalogue team (Prša et al. 2022) about the host correction for TIC 182469311.
+## A. Eclipsing binaries (quick and needs no paper)
+1. **Main item:** email the TESS EB catalogue team (Prša et al. 2022) about the host correction. Their P = 6.029861 d binary listed on TIC 182469311 is really on TIC 182469270, as the TESScut pixel images show. Gaia DR4 independently lists TIC 182469270 as an eclipsing binary with P = 6.02992 d.
+2. **Optional, VSX:** make an AAVSO account at https://www.aavso.org. You can add TIC 182469270, crediting Gaia DR4 as the discovery source; it is not your discovery.
+3. **Optional, VSX:** submit TIC 281650488 (`VSX_submissions.md` #2). It is uncatalogued but the evidence is weaker, so it is marked EA:. Search VSX by coordinates first, since my VSX check used a copy from 2026-10-19.
 
 ## B. 10 Gaia DR4 / TESS planet candidates → paper, then ExoFOP CTOIs
 ExoFOP has accepted new CTOIs only from published work since 19 Aug 2026, and RNAAS notes count.
