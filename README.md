@@ -1,19 +1,24 @@
 # 12/03 9pm final finds to send:
 
-1. **10 TESS-confirmed giant-planet candidates from Gaia DR4. This is the main result.**
+1. **7 TESS-confirmed giant-planet candidates from Gaia DR4. This is the main result.** (Updated 12/04 after four false-positive checks; was 10.)
    - Send as a Research Note (RNAAS) first, then as CTOIs on ExoFOP.
    - Files: `submission/params_planet_YYYYMMDD_001.txt` and `submission/RNAAS_draft.md`.
-   - TIC 106734003, 365662265, 67326516, 263494778, 210523180, 339045240, 462737661, 343804430, 323979120, 445282089.
+   - Strongest: TIC 106734003, 67326516, 210523180. Also good: 462737661, 343804430, 445282089. Weakest: 339045240 (FPP 0.38).
    - **Verified:**
      - None is a TOI, CTOI or known planet, live on ExoFOP and the NASA archive as of 12/03.
      - None is in the RAVEN 2026 tables, and none is in the Gaia DR4 eclipsing-binary table.
      - The dimming is on the target in TESScut pixel tests.
-     - TESS transit times project back to Gaia's to within 0.43 h over 250–1,306 orbits.
+     - TESS transit times project back to Gaia's to within 0.4 h over 250–1,306 orbits.
+     - All pass Gaia DR4 RV scatter, phase-curve, transit-shape and TRICERATOPS checks. See `checks/CHECKS.md`.
+   - They are still *candidates*: none reaches the statistical-validation bar (FPP < 1.5% plus high-resolution imaging).
 2. **TESS EB catalogue correction.** Prša+2022 assigns the P = 6.0299 d eclipsing binary to TIC 182469311, a 25 pc M dwarf, but the source is TIC 182469270. Send to the catalogue team.
    - The binary itself is already in Gaia DR4's eclipsing-binary table, so it isn't a new discovery.
 3. **Candidate eclipsing binary TIC 281650488, P = 16.4296 d (optional, VSX).** Not in VSX (snapshot 2026-10-19) and not in Gaia DR4's eclipsing-binary table.
 
 **Dropped after verification:**
+- TIC 365662265: Gaia RV scatter shows a ~25 km/s wobble, so a stellar companion.
+- TIC 323979120: grazing V-shaped transit, 1.9 R_J, FPP 0.94.
+- TIC 263494778: transit-derived stellar density 5× off, plus mild RV excess.
 - TIC 86898565: already in RAVEN's candidate list.
 - TIC 41203815: blend from a neighbouring star.
 - TIC 107768284: only one usable sector.
@@ -27,10 +32,10 @@ Steps: see `submission/README.md`.
 Built with Claude Code for the Claudestronomy / Codexstronomy program. Uses only public data: TESS from MAST, Gaia DR3/DR4, and catalogs on VizieR/SIMBAD.
 
 ## Results
-1. **10 TESS-confirmed giant-planet candidates from Gaia DR4.**
+1. **7 TESS-confirmed giant-planet candidates from Gaia DR4** (10 before the false-positive checks in `checks/`).
    - Gaia DR4 transit candidates (TROIs) recovered in TESS. None is a TOI, CTOI or known planet as of 2026-12-03.
    - Each has 10–97 TESS transits, matching odd and even depths, no secondary eclipse, and dimming centred on the target in TESScut per-pixel tests.
-   - Radii are 10–19 R⊕ and periods 1.74–8.14 d.
+   - Radii are 10–16 R⊕ and periods 1.74–8.14 d.
    - See `submission/`.
 2. **Eclipsing binary Gaia DR3 5541659309756263168 = TIC 182469270, already in Gaia DR4; what's new is the TESS EB catalogue host correction.**
    - EA type, P = 6.029910 d, 18.6 % deep.
@@ -56,6 +61,7 @@ Built with Claude Code for the Claudestronomy / Codexstronomy program. Uses only
 - **Pixel tests:**
   - `pixfrac.py`: TESScut per-pixel fractional depth and difference-image centroids.
   - `pixvet.py`: SPOC target-pixel-file difference images.
+- **False-positive checks** (`checks/`): `gaia_rv.py`, `phasecurve.py`, `transitfit.py`, `fpp.py` (TRICERATOPS), `summary.py`, `make_report.py`.
 - **Ephemerides:**
   - `fitephem.py`: trapezoid fits giving P, T0, depth and T14 with uncertainties.
 
