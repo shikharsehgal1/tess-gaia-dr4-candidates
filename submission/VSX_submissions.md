@@ -5,7 +5,15 @@ Data: public TESS full-frame images (TESScut) and QLP / TESS-SPOC light curves f
 
 ---
 
-## 1. Gaia DR3 5541659309756263168 = TIC 182469270 (new eclipsing binary)
+## 1. Gaia DR3 5541659309756263168 = TIC 182469270 (eclipsing binary; NOT a new discovery)
+
+**Verification update (12/03):** Gaia DR4 already lists this star in `gaiadr4.vari_eclipsing_binary`, with frequency 0.1658398 /d, i.e. P = 6.02992 d, which matches ours. It is not yet in VSX as of the 2026-10-19 VSX snapshot.
+
+What remains new:
+- The correction that the TESS EB catalogue (Prša+2022) assigns this signal to the wrong star, TIC 182469311.
+- The TESS eclipse parameters.
+
+You may still submit it to VSX, crediting Gaia DR4 as the discovery source, but don't claim discovery.
 
 | Field | Value |
 |---|---|
@@ -29,7 +37,10 @@ Also send a short note to the TESS EB catalogue team (Prša et al.) about the ho
 
 ---
 
+
 ## 2. TIC 281650488 = Gaia DR3 5337519552887996032 (candidate eclipsing binary, weaker evidence)
+
+**Status (verified 12/03):** not in Gaia DR4 EB table; DR4 classifier gives only 9 % for an eclipsing binary; not in VSX snapshot 2026-10-19
 
 | Field | Value |
 |---|---|

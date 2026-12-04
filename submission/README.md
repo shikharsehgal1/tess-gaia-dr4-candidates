@@ -8,7 +8,7 @@ All of this has to be done by you under your own name and accounts. Nothing has 
 3. Optionally submit #2 (TIC 281650488) as well. Its evidence is weaker, and it is marked EA:.
 4. Optionally email the TESS EB catalogue team (Prša et al. 2022) about the host correction for TIC 182469311.
 
-## B. 11 Gaia DR4 / TESS planet candidates → paper, then ExoFOP CTOIs
+## B. 10 Gaia DR4 / TESS planet candidates → paper, then ExoFOP CTOIs
 ExoFOP has accepted new CTOIs only from published work since 19 Aug 2026, and RNAAS notes count.
 1. Finish `RNAAS_draft.md`. Add yourself as author, add Table 1 from `tierA_candidates_full.csv`, and add one figure, for example a grid of the phase folds in `TIC*.png`. Submit it at https://journals.aas.org/research-notes/. It is short, peer reviewed and quick.
 2. Make an ExoFOP account at https://exofop.ipac.caltech.edu/account.php. Then file the "Published Candidate Upload Request" on ExoFOP.
