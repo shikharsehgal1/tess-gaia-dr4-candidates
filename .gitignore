@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.log
+*.out
+vet/
+vet2/
+vet3/
+vet_ffi/
+vet_toi218/
+pixtest*
+data/*
+!data/gaia_new_troi.csv
+!data/gdr4_exo_cands.csv
+!data/gdr4_vari_transit.csv
+!data/targets_cool.csv
+!data/ffi_targets.csv
