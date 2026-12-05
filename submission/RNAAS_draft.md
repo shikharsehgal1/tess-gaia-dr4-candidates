@@ -7,7 +7,7 @@
 *Research Note of the AAS. Keywords: Exoplanets (498); Transit photometry (1709); Hot Jupiters (753).*
 
 ## Introduction
-Gaia DR4 published 1,309 transiting-planet candidates found in Gaia photometry (TROIs). Gaia samples each star sparsely, so independent recovery in dense time series is the natural next step. We searched TESS (Ricker et al. 2015) for the 414 TROIs not matched to a known system, and report seven giant-planet candidates that TESS detects clearly but that are not TESS Objects of Interest (TOIs), community TOIs (CTOIs) or known planets.
+Gaia DR4 (Gaia Collaboration et al. 2026) published 1,309 transiting-planet candidates found in Gaia photometry (TROIs). Gaia samples each star sparsely, so independent recovery in dense time series is the natural next step. We searched TESS (Ricker et al. 2015) for the 414 TROIs not matched to a known system, and report seven giant-planet candidates that TESS detects clearly but that are not TESS Objects of Interest (TOIs), community TOIs (CTOIs) or known planets.
 
 ## Method
 We matched TROIs to TIC v8.2 (Stassun et al. 2019) within 4″ and searched the 285 with Tmag < 13.5. SPOC, TESS-SPOC and QLP light curves from MAST were binned to 30 min, detrended with a biweight filter (wotan; Hippke et al. 2019), and searched with box least squares (Kovács et al. 2002) within ±0.4% of the Gaia period, its double, half, triple and third. 125 were detected at SNR > 8 and 52 passed odd/even and secondary-eclipse tests. For the strongest 22 we inspected phase folds and per-transit depths, and measured per-pixel fractional depths and difference-image centroids in TESScut cutouts; a blend shows a larger fractional depth in a pixel holding another star.
@@ -37,7 +37,7 @@ This paper includes data collected by the TESS mission, funded by the NASA Explo
 *Software:* astropy, astroquery, lightkurve, wotan, batman, TRICERATOPS, numpy, pandas, matplotlib.
 
 ## References
-- Gaia Collaboration 2026, Gaia Data Release 4 *(add the DR4 summary-paper citation)*
+- Gaia Collaboration, Brown, A. G. A., Vallenari, A., et al. 2026, Gaia Data Release 4. Content and Properties, arXiv:2612.06191
 - Giacalone, S., Dressing, C. D., Jensen, E. L. N., et al. 2021, AJ, 161, 24
 - Hippke, M., David, T. J., Mulders, G. D., & Heller, R. 2019, AJ, 158, 143
 - Kovács, G., Zucker, S., & Mazeh, T. 2002, A&A, 391, 369
