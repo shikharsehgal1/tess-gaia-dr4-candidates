@@ -9,7 +9,7 @@ All of this has to be done by you under your own name and accounts. Nothing has 
 
 ## B. 7 Gaia DR4 / TESS planet candidates (10 before the false-positive checks; see `../checks/CHECKS.md`) → paper, then ExoFOP CTOIs
 ExoFOP has accepted new CTOIs only from published work since 19 Aug 2026, and RNAAS notes count.
-1. Finish `RNAAS_draft.md`. Add yourself as author, add Table 1 from `tierA_candidates_full.csv`, and add one figure, for example a grid of the phase folds in `TIC*.png`. Submit it at https://journals.aas.org/research-notes/. It is short, peer reviewed and quick.
+1. Finish `RNAAS_draft.md`. Add yourself as author, add Table 1 from `tierA_candidates_full.csv`, and add one figure, for example a grid of the phase folds in `TIC*.png`. Submit it at https://journals.aas.org/research-notes/. It is short, free and quick (editor-moderated, not peer reviewed).
 2. Make an ExoFOP account at https://exofop.ipac.caltech.edu/account.php. Then file the "Published Candidate Upload Request" on ExoFOP.
 3. In `params_planet_YYYYMMDD_001.txt`, change three things:
    - Rename the file to today's date, e.g. `params_planet_20261215_001.txt`.

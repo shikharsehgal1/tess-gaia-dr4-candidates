@@ -1,8 +1,11 @@
-\documentclass[RNAAS]{aastex631}
+\documentclass[RNAAS,linenumbers]{aastex631}
 \begin{document}
 \title{TESS Recovery of Seven Gaia DR4 Transiting Giant-Planet Candidates Not Previously Identified by TESS}
 \author{Shikhar Sehgal}
 \affiliation{University of Chicago, Chicago, IL 60637, USA}
+\begin{abstract}
+Gaia DR4 published 1,309 transiting-planet candidates found in sparse Gaia photometry. We searched TESS light curves of the 414 candidates not matched to known systems and recovered 125 at the Gaia period. After light-curve vetting, pixel-level localization, catalog cross-matching and four false-positive checks (Gaia DR4 radial-velocity scatter, phase-curve limits, transit-shape stellar density and TRICERATOPS), we report seven giant-planet candidates (10--16~$R_\oplus$, $P = 1.74$--8.14~d) that are not TESS Objects of Interest. TESS ephemerides projected back 250--1,306 orbits agree with Gaia's transit times to within 0.4~h. Six have false-positive probabilities of 0.01--0.11. Radial-velocity follow-up is needed to confirm them.
+\end{abstract}
 \keywords{Exoplanets (498) --- Transit photometry (1709) --- Hot Jupiters (753)}
 \section{Introduction}
 Gaia DR4 (Gaia Collaboration et al. 2026) published 1,309 transiting-planet candidates found in Gaia photometry (TROIs). Gaia samples each star sparsely, so independent recovery in dense time series is the natural next step. We searched TESS (Ricker et al. 2015) for the 414 TROIs not matched to a known system, and report seven giant-planet candidates that TESS detects clearly but that are not TESS Objects of Interest (TOIs), community TOIs (CTOIs) or known planets.
@@ -17,7 +20,7 @@ Survivors faced four false-positive checks: (1) Gaia DR4 radial-velocity scatter
 
 \section{Results}
 
-Ten candidates passed vetting; the four checks removed three, leaving the seven in Table~\ref{tab:cands} and Figure~\ref{fig:fold}. They have radii of 10--16 $R_\oplus$ and periods of 1.74--8.14 d. Each has 18--104 TESS transits with consistent odd and even depths and no secondary eclipse ($<3\sigma$). Difference-image centroids are within about one TESS pixel of the target, and no pixel containing another catalogued star shows a larger fractional depth. TESS depths are 0.63--0.94 times the Gaia depths, consistent with extra dilution in TESS's larger pixels. Projecting each TESS ephemeris back 250--1,306 orbits lands within 0.4 h of Gaia's reference transit time, so both missions see the same transits. None is in the Gaia DR4 eclipsing-binary table, and the DR4 classifier labels all seven as exoplanet transits.
+Ten candidates passed vetting; the four checks removed three, leaving the seven shown in Figure~\ref{fig:fold}; their TESS ephemerides, depths, durations, radii and Gaia DR4 TROI identifiers are tabulated in the Zenodo archive (Section~\ref{sec:data}). They have radii of 10--16 $R_\oplus$ and periods of 1.74--8.14 d. Each has 18--104 TESS transits with consistent odd and even depths and no secondary eclipse ($<3\sigma$). Difference-image centroids are within about one TESS pixel of the target, and no pixel containing another catalogued star shows a larger fractional depth. TESS depths are 0.63--0.94 times the Gaia depths, consistent with extra dilution in TESS's larger pixels. Projecting each TESS ephemeris back 250--1,306 orbits lands within 0.4 h of Gaia's reference transit time, so both missions see the same transits. None is in the Gaia DR4 eclipsing-binary table, and the DR4 classifier labels all seven as exoplanet transits.
 
 Gaia-informed false-positive probabilities (FPPs) are 0.01--0.11 for six candidates. TIC 339045240 has 0.38, and its Gaia RVs are too imprecise to rule out a stellar companion; it is the weakest. For six of the seven, the Gaia RV scatter excludes a companion of $\gtrsim$0.1 $M_\odot$, and for four the phase curve does too.
 
@@ -35,42 +38,31 @@ None meets the usual validation bar (FPP $<1.5$\% with high-resolution imaging),
 \caption{Phase-folded TESS light curves of the seven candidates, ordered by period. Grey: 30-min TESS data after detrending with transits masked. Black: binned data (15 min for TIC 343804430 and TIC 67326516, 30 min otherwise). Red: trapezoid fit. Panel titles give period, radius and the number of TESS transits $N$.\label{fig:fold}}
 \end{figure}
 
-\begin{deluxetable*}{lccccccccc}
-\tabletypesize{\scriptsize}
-\tablewidth{0pt}
-\tablecaption{TESS parameters of the seven Gaia DR4 candidates\label{tab:cands}}
-\tablehead{\colhead{TIC} & \colhead{TROI} & \colhead{$P$ (d)} & \colhead{$T_0$ (BJD$_{\rm TDB}-2450000$)} & \colhead{Depth (ppm)} & \colhead{$T_{14}$ (h)} & \colhead{$R_p$ ($R_\oplus$)} & \colhead{$T_{\rm eff}$ (K)} & \colhead{$R_\star$ ($R_\odot$)} & \colhead{$T$ (mag)}}
-\startdata
-343804430 & Gaia-TROI-01236 & $1.7428743\pm0.0000010$ & $10121.59560\pm0.00051$ & $11713\pm177$ & $3.16\pm0.05$ & $16.0\pm1.6$ & 6327 & 1.35 & 12.51 \\
-462737661 & Gaia-TROI-01091 & $2.899963\pm0.000011$ & $9751.1531\pm0.0016$ & $9186\pm445$ & $3.44\pm0.16$ & $14.1\pm1.5$ & 5991 & 1.35 & 12.56 \\
-67326516 & Gaia-TROI-01252 & $3.1569398\pm0.0000035$ & $10043.2131\pm0.0011$ & $4103\pm110$ & $4.21\pm0.10$ & $11.9\pm1.2$ & 6595 & 1.71 & 11.49 \\
-339045240 & Gaia-TROI-01072 & $3.437034\pm0.000011$ & $9770.6266\pm0.0021$ & $8910\pm489$ & $3.49\pm0.19$ & $15.0\pm1.6$ & 6036 & 1.46 & 13.08 \\
-445282089 & Gaia-TROI-00847 & $4.156949\pm0.000011$ & $9891.6602\pm0.0021$ & $3768\pm136$ & $5.88\pm0.19$ & $15.1\pm1.5$ & 6281 & 2.26 & 11.88 \\
-210523180 & Gaia-TROI-01239 & $4.2738338\pm0.0000047$ & $11077.0873\pm0.0013$ & $4548\pm163$ & $3.22\pm0.10$ & $11.9\pm1.2$ & 7952 & 1.62 & 12.44 \\
-106734003 & Gaia-TROI-01147 & $8.143438\pm0.000010$ & $10025.8392\pm0.0013$ & $5993\pm155$ & $4.81\pm0.12$ & $9.9\pm1.0$ & 5968 & 1.17 & 12.47 \\
-\enddata
-\tablecomments{$P$, $T_0$, depth and $T_{14}$ from trapezoid fits to all TESS data; $R_p$, $T_{\rm eff}$, $R_\star$ and $T$ from TIC v8.2.}
-\end{deluxetable*}
 
 
-\section{Data and code}
-All data are public: Gaia DR4 at the Gaia archive and TESS data at MAST. Code, per-target vetting plots and check outputs are archived at Zenodo, \dataset[doi:10.5281/zenodo.24857282]{https://doi.org/10.5281/zenodo.24857282} (\url{https://github.com/shikharsehgal1/tess-gaia-dr4-candidates}).
+\section{Data and code}\label{sec:data}
+This paper uses Gaia DR4 data from the ESA Gaia Archive, and TESS data from MAST: SPOC 2-min light curves (\dataset[doi:10.17909/t9-nmc8-f686]{https://doi.org/10.17909/t9-nmc8-f686}), TESS-SPOC (\dataset[doi:10.17909/t9-wpz1-8s54]{https://doi.org/10.17909/t9-wpz1-8s54}) and QLP (\dataset[doi:10.17909/t9-r086-e880]{https://doi.org/10.17909/t9-r086-e880}) high-level science products, and full-frame images (\dataset[doi:10.17909/0cp4-2j79]{https://doi.org/10.17909/0cp4-2j79}) via TESScut (Brasseur et al. 2019). The candidate table, code, per-target vetting plots and check outputs are archived at Zenodo, \dataset[doi:10.5281/zenodo.24857282]{https://doi.org/10.5281/zenodo.24857282} (\url{https://github.com/shikharsehgal1/tess-gaia-dr4-candidates}).
 
 \begin{acknowledgments}
 This paper includes data collected by the TESS mission, funded by the NASA Explorer Program, and data from the ESA mission Gaia, processed by the Gaia DPAC. The analysis code was written with Claude Code (Anthropic), an AI assistant, under the author's direction; the author checked the results and takes responsibility for the content.
 
 
-
-\textit{Software:} astropy, astroquery, lightkurve, wotan, batman, TRICERATOPS, numpy, pandas, matplotlib.
 \end{acknowledgments}
 
+\facilities{TESS, Gaia}
+\software{astropy (Astropy Collaboration et al. 2022), astroquery (Ginsburg et al. 2019), lightkurve (Lightkurve Collaboration et al. 2018), wotan (Hippke et al. 2019), batman (Kreidberg 2015), TRICERATOPS (Giacalone et al. 2021), numpy, pandas, matplotlib}
+
 \begin{thebibliography}{}
+\bibitem[Astropy Collaboration(2022)]{Astropy2022} Astropy Collaboration, Price-Whelan, A. M., Lim, P. L., et al. 2022, ApJ, 935, 167
+\bibitem[Brasseur(2019)]{Brasseur2019} Brasseur, C. E., Phillip, C., Fleming, S. W., Mullally, S. E., \& White, R. L. 2019, Astrocut: Tools for creating cutouts of TESS images, Astrophysics Source Code Library, ascl:1905.007
 \bibitem[Gaia Collaboration(2026)]{GaiaCollaboration2026} Gaia Collaboration, Brown, A. G. A., Vallenari, A., et al. 2026, Gaia Data Release 4. Content and Properties, arXiv:2612.06191
 \bibitem[Giacalone(2021)]{Giacalone2021} Giacalone, S., Dressing, C. D., Jensen, E. L. N., et al. 2021, AJ, 161, 24
+\bibitem[Ginsburg(2019)]{Ginsburg2019} Ginsburg, A., Sip{\H o}cz, B. M., Brasseur, C. E., et al. 2019, AJ, 157, 98
 \bibitem[Hippke(2019)]{Hippke2019} Hippke, M., David, T. J., Mulders, G. D., \& Heller, R. 2019, AJ, 158, 143
 \bibitem[Kovács(2002)]{Kovács2002} Kovács, G., Zucker, S., \& Mazeh, T. 2002, A\&A, 391, 369
 \bibitem[Kreidberg(2015)]{Kreidberg2015} Kreidberg, L. 2015, PASP, 127, 1161
 \bibitem[Lafarga(2026)]{Lafarga2026} Lafarga, M., et al. 2026, arXiv:2603.22597
+\bibitem[Lightkurve Collaboration(2018)]{Lightkurve2018} Lightkurve Collaboration, Cardoso, J. V. d. M., Hedges, C., et al. 2018, Lightkurve: Kepler and TESS time series analysis in Python, Astrophysics Source Code Library, ascl:1812.013
 \bibitem[Montalto(2020)]{Montalto2020} Montalto, M., Borsato, L., Granata, V., et al. 2020, MNRAS, 498, 1726
 \bibitem[Olmschenk(2021)]{Olmschenk2021} Olmschenk, G., Silva, S. I., Rau, G., et al. 2021, AJ, 161, 273
 \bibitem[Prša(2022)]{Prša2022} Prša, A., Kochoska, A., Conroy, K. E., et al. 2022, ApJS, 258, 16

@@ -14,3 +14,4 @@ data/*
 !data/gdr4_vari_transit.csv
 !data/targets_cool.csv
 !data/ffi_targets.csv
+submission/aas_upload/
