@@ -30,14 +30,14 @@ others_ratio = ratio.drop(lowr)
 
 body = rf"""
 \section{{Introduction}}
-Gaia DR4 \citep{{GaiaDR4}} published 1,309 transiting-planet candidates (TROIs) found in sparse Gaia photometry. We searched TESS \citep{{Ricker2015}} for the 414 TROIs not matched to a known system and report seven giant-planet candidates that TESS detects clearly but that are not TESS Objects of Interest (TOIs), community TOIs (CTOIs) or known planets.
+Gaia DR4 \citep{{GaiaDR4}} published 1,309 transiting-planet candidates (TROIs) found in sparse Gaia photometry. \citet{{Binnenfeld2026}} reported that 155 of their 362 new candidates show repeated transit-like dimming in TESS apertures, 42 with matching period and timing, and showed six examples; they did not list individual sources, localize the dimming or assess false positives. Here we do that for a magnitude-limited subset: we identify the TESS counterparts individually, localize the signals at the pixel level, apply four false-positive checks, and report seven giant-planet candidates that are not TESS Objects of Interest (TOIs), community TOIs (CTOIs) or known planets. Two of them (TIC 67326516 and TIC 339045240) appear among the examples of \citet{{Binnenfeld2026}}.
 
 \section{{Method}}
 We matched TROIs to TIC v8.2 \citep{{Stassun2019}} within 4$''$; the 285 with $T_{{\rm mag}}<13.5$ were searched. Light curves from MAST (for all seven candidates, QLP full-frame-image photometry, using the raw SAP flux) were binned to 30 min, detrended with a biweight filter \citep[wotan;][]{{Hippke2019}} with transits masked, and searched with box least squares \citep{{Kovacs2002}} within $\pm$0.4\% of the Gaia period $P_G$ and of $2P_G$, $P_G/2$, $3P_G$ and $P_G/3$.
 
 125 stars were detected at SNR\,$>$\,8 and 52 of these passed odd/even and secondary-eclipse tests. We followed up the 24 whose strongest TESS signal is at $P_G$ itself; the other 28, which peak at a multiple or fraction of $P_G$, were not vetted, so our sample is not complete. Of the 24, one was dropped because its TESS depth is 4.5 times the Gaia depth, and one could not be processed, leaving 22 for detailed vetting: phase folds, per-transit depths, and per-pixel fractional depths and difference-image centroids in TESScut cutouts \citep{{Brasseur2019}}. Eight of the 22 have radii above 1.6\,$R_{{\rm J}}$ from the Gaia depth and TIC radius and were set aside as likely low-mass stars or brown dwarfs; one is a blend, one has a TESS depth five times below the Gaia depth, one has a single usable sector, and one is already in RAVEN \citep{{Lafarga2026}}.
 
-We cross-matched against ExoFOP TOIs and CTOIs (queried per target, December 2026), the NASA Exoplanet Archive, VSX, Gaia DR3/DR4 eclipsing binaries, the TESS EB catalog \citep{{Prsa2022}}, DIAmante \citep{{Montalto2020}}, \citet{{Olmschenk2021}}, RAVEN and SIMBAD.
+We cross-matched against ExoFOP TOIs and CTOIs (December 2026), the NASA Exoplanet Archive, exoplanet.eu, VSX, Gaia eclipsing binaries, the TESS EB catalog \citep{{Prsa2022}}, DIAmante \citep{{Montalto2020}}, \citet{{Olmschenk2021}}, RAVEN and SIMBAD.
 
 The remaining ten faced four false-positive checks: (1) Gaia DR4 radial-velocity scatter relative to per-epoch errors, compared with the semi-amplitude of a 0.1\,$M_\odot$ companion; (2) ellipsoidal, beaming and reflection terms fit out of transit; (3) a batman \citep{{Kreidberg2015}} fit with 30-min exposure smearing, comparing the implied stellar density with the TIC value and flagging grazing geometry; (4) TRICERATOPS \citep{{Giacalone2021}} with all TIC stars within 10 pixels, and again with resolved neighbours beyond 2.5$''$ removed, since Gaia's own photometry and our pixel test place the signal on the target. Final ephemerides come from trapezoid fits to all TESS data (3--7\,yr baselines).
 
@@ -52,7 +52,7 @@ TRICERATOPS gives Gaia-informed false-positive probabilities (FPP) of {rng(fg[st
 
 TIC 210523180 orbits a hot star ($T_{{\rm eff}}\approx7950$\,K). TIC 445282089's host is evolved ($R_\star\approx2.3\,R_\odot$), and its radius, {RJ[445282089]:.2f}\,$R_{{\rm J}}$, depends directly on that stellar radius. Gaia resolves a $G=18.3$ star 1.3$''$ from TIC 67326516; at 6.4\,mag fainter it supplies {100*nb_frac:.2f}\% of the flux, so even a total eclipse would give at most {nb_frac*1e3:.1f}\,ppt, below the observed {m.loc[67326516,'depth_ppm']/1e3:.1f}\,ppt.
 
-Rejected in the checks: TIC 365662265, whose Gaia RV scatter is twice its errors ($K\approx25$\,km\,s$^{{-1}}$, a stellar companion); TIC 323979120, grazing with $R_p\approx1.9\,R_{{\rm J}}$ and FPP\,=\,0.94 (its larger TESS depth only emerged in the fit, after the size cut); and TIC 263494778, whose transit implies a stellar density five times below the TIC value.
+Rejected in the checks: TIC 365662265 (Gaia RV $K\approx25$\,km\,s$^{{-1}}$), TIC 323979120 (grazing, $R_p\approx1.9\,R_{{\rm J}}$ from the TESS fit, which the Gaia-depth size cut missed; FPP\,=\,0.94) and TIC 263494778 (transit density five times below the TIC value).
 
 \section{{Caveats}}
 All seven remain candidates. Statistical validation \citep{{Giacalone2021}} requires FPP\,$<$\,0.015 and NFPP\,$<$\,0.001 together with high-resolution imaging to exclude unresolved companions. TIC 106734003 has FPP\,=\,{fr[106734003]:.3f}--{fg[106734003]:.3f} across the two TRICERATOPS runs and NFPP\,=\,0, at the threshold, but has no such imaging; TRICERATOPS values also vary by a few hundredths between runs. Radii rely on TIC stellar radii ($\approx$10\%). TIC 462737661 shows a 2.6$\sigma$ odd/even difference and TIC 343804430 a 2.9$\sigma$ feature at phase 0.5, both below rejection thresholds. Radial velocities are needed to distinguish planets from brown dwarfs and very-low-mass stars of similar size; all hosts have $T_{{\rm mag}}$\,=\,{tmin:.1f}--{tmax:.1f}, within reach of 2--4\,m class spectrographs.
@@ -60,11 +60,12 @@ All seven remain candidates. Statistical validation \citep{{Giacalone2021}} requ
 body = body.replace("A " + "$\\sim$300", "A $\\sim$300")
 
 abstract = rf"""\begin{{abstract}}
-Gaia DR4 published 1,309 transiting-planet candidates found in sparse Gaia photometry. We searched TESS light curves of the 285 brightest ($T<13.5$) of the 414 not matched to known systems; 125 show a signal at the Gaia period or a simple multiple. After light-curve vetting, pixel-level localization, catalog cross-matching and four false-positive checks (Gaia DR4 radial-velocity scatter, phase-curve limits, transit-shape stellar density and TRICERATOPS), we report seven giant-planet candidates ({m.rp_re.min():.1f}--{m.rp_re.max():.1f}\,$R_\oplus$, $P$\,=\,{m.P.min():.2f}--{m.P.max():.2f}\,d) that are not TESS Objects of Interest. TESS ephemerides projected back {int(eph.cycles.min())}--{int(eph.cycles.max())} orbits agree with Gaia's transit times to within {eph.offset_over_T14.max():.2f} of a transit duration. Four have false-positive probabilities of {fg[strong].min():.2f}--{fg[strong].max():.2f}; three are weaker ({fg[weakl].min():.2f}--{fg[weakl].max():.2f}). Radial-velocity follow-up and high-resolution imaging are needed to confirm them.
+Gaia DR4 published 1,309 transiting-planet candidates found in sparse Gaia photometry. We searched TESS light curves of the 285 brightest ($T<13.5$) of the 414 not matched to known systems; 125 show a signal at the Gaia period or a simple multiple. Extending the aggregate TESS comparison of the Gaia DR4 transit paper to individual targets, after light-curve vetting, pixel-level localization, catalog cross-matching and four false-positive checks (Gaia DR4 radial-velocity scatter, phase-curve limits, transit-shape stellar density and TRICERATOPS), we report seven giant-planet candidates ({m.rp_re.min():.1f}--{m.rp_re.max():.1f}\,$R_\oplus$, $P$\,=\,{m.P.min():.2f}--{m.P.max():.2f}\,d) that are not TESS Objects of Interest. TESS ephemerides projected back {int(eph.cycles.min())}--{int(eph.cycles.max())} orbits agree with Gaia's transit times to within {eph.offset_over_T14.max():.2f} of a transit duration. Four have false-positive probabilities of {fg[strong].min():.2f}--{fg[strong].max():.2f}; three are weaker ({fg[weakl].min():.2f}--{fg[weakl].max():.2f}). Radial-velocity follow-up and high-resolution imaging are needed to confirm them.
 \end{{abstract}}"""
 
 refs = r"""\begin{thebibliography}{}
 \bibitem[{Astropy Collaboration} et~al.(2022)]{Astropy2022} Astropy Collaboration, Price-Whelan, A. M., Lim, P. L., et al. 2022, ApJ, 935, 167
+\bibitem[{Binnenfeld} et~al.(2026)]{Binnenfeld2026} Binnenfeld, A., et al. 2026, Gaia Data Release 4: New transiting planet candidates and Gaia's view of known exoplanets, A\&A, in press, arXiv:2612.03385
 \bibitem[{Brasseur} et~al.(2019)]{Brasseur2019} Brasseur, C. E., Phillip, C., Fleming, S. W., Mullally, S. E., \& White, R. L. 2019, Astrocut: Tools for creating cutouts of TESS images, Astrophysics Source Code Library, ascl:1905.007
 \bibitem[{Gaia Collaboration} et~al.(2026)]{GaiaDR4} Gaia Collaboration, Brown, A. G. A., Vallenari, A., et al. 2026, Gaia Data Release 4. Content and Properties, arXiv:2612.06191
 \bibitem[{Giacalone} et~al.(2021)]{Giacalone2021} Giacalone, S., Dressing, C. D., Jensen, E. L. N., et al. 2021, AJ, 161, 24
@@ -83,7 +84,7 @@ refs = r"""\begin{thebibliography}{}
 
 doc = r"""\documentclass[RNAAS,linenumbers]{aastex631}
 \begin{document}
-\title{TESS Recovery of Seven Gaia DR4 Transiting Giant-Planet Candidates Not Previously Identified by TESS}
+\title{Pixel-Level and False-Positive Vetting of Gaia DR4 Transiting Giant-Planet Candidates with TESS: Seven Candidates That Are Not TOIs}
 \author{Shikhar Sehgal}
 \affiliation{University of Chicago, Chicago, IL 60637, USA}
 """ + (f"\\email{{{email}}}\n" if email else "") + abstract + r"""
