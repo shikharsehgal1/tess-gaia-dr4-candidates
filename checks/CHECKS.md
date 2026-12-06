@@ -4,16 +4,13 @@ Run 2026-12-03/04. Scripts and per-target outputs are in this folder.
 
 | Target | P (d) | Rp (RJ, fit) | 1. Gaia DR4 RV scatter | 2. Phase curve (ellipsoidal) | 3. Transit shape / density | 4. TRICERATOPS FPP raw / Gaia-informed | Overall |
 |---|---|---|---|---|---|---|---|
-| TIC 106734003 | 8.143 | 0.83 | PASS: excludes >~0.1 Msun companion | not constraining | PASS: shape consistent with host star | 0.14 / 0.01 | **KEEP** |
-| TIC 365662265 | 5.637 | 0.85 | FAIL: RV excess (stellar companion likely) | not constraining | PASS: shape consistent with host star | 0.33 / 0.03 | **DROP: Gaia RV excess** |
-| TIC 67326516 | 3.157 | 1.07 | PASS: excludes >~0.1 Msun companion | PASS: excludes 0.1 Msun | PASS: shape consistent with host star | 0.01 / 0.03 | **KEEP** |
-| TIC 263494778 | 4.187 | 1.37 | WARN: mild RV excess | not constraining | FLAG: density mismatch >3σ | 0.90 / 0.16 | **DROP: mild Gaia RV excess; transit density mismatch; FPP 0.16** |
-| TIC 210523180 | 4.274 | 1.10 | PASS: excludes >~0.1 Msun companion | PASS: excludes 0.1 Msun | PASS: shape consistent with host star | 0.29 / 0.05 | **KEEP** |
-| TIC 339045240 | 3.437 | 1.32 | PASS-weak: RV not constraining | not constraining | PASS: shape consistent with host star | 0.31 / 0.38 | **KEEP (caution): FPP 0.38** |
-| TIC 462737661 | 2.900 | 1.23 | PASS: excludes >~0.1 Msun companion | not constraining | PASS: shape consistent with host star | 0.13 / 0.10 | **KEEP** |
-| TIC 343804430 | 1.743 | 1.36 | PASS: excludes >~0.1 Msun companion | PASS: excludes 0.1 Msun | PASS: shape consistent with host star | 0.13 / 0.09 | **KEEP** |
-| TIC 323979120 | 2.125 | 1.90 | PASS-weak: RV not constraining | PASS: excludes 0.1 Msun | FLAG: grazing geometry (b+k>1), V-shaped; EB more likely | 1.00 / 0.94 | **DROP: grazing/V-shaped, large Rp; FPP 0.94; Rp>1.8 RJ** |
-| TIC 445282089 | 4.157 | 1.39 | PASS: excludes >~0.1 Msun companion | PASS: excludes 0.1 Msun | PASS: shape consistent with host star | 0.12 / 0.11 | **KEEP** |
+| TIC 106734003 | 8.143 | 0.85 | PASS: excludes >~0.1 Msun companion | not constraining (QLP FFI only: raw SAP systematics-limited) | PASS: shape consistent with host star | 0.00 / 0.02 | **KEEP** |
+| TIC 67326516 | 3.157 | 1.17 | PASS: excludes >~0.1 Msun companion | not constraining (QLP FFI only: raw SAP systematics-limited) | PASS: shape consistent with host star | 0.04 / 0.03 | **KEEP** |
+| TIC 210523180 | 4.274 | 1.11 | PASS: excludes >~0.1 Msun companion | not constraining (QLP FFI only: raw SAP systematics-limited) | PASS: shape consistent with host star | 0.36 / 0.07 | **KEEP** |
+| TIC 339045240 | 3.437 | 1.40 | PASS-weak: RV not constraining | not constraining (QLP FFI only: raw SAP systematics-limited) | PASS: shape consistent with host star | 0.38 / 0.42 | **KEEP (caution): FPP 0.42** |
+| TIC 462737661 | 2.900 | 1.32 | PASS: excludes >~0.1 Msun companion | not constraining (QLP FFI only: raw SAP systematics-limited) | PASS: shape consistent with host star | 0.35 / 0.41 | **KEEP (caution): FPP 0.41** |
+| TIC 343804430 | 1.743 | 1.38 | PASS: excludes >~0.1 Msun companion | not constraining (QLP FFI only: raw SAP systematics-limited) | PASS: shape consistent with host star | 0.06 / 0.04 | **KEEP** |
+| TIC 445282089 | 4.157 | 1.53 | PASS: excludes >~0.1 Msun companion | not constraining (QLP FFI only: raw SAP systematics-limited) | PASS: shape consistent with host star | 0.53 / 0.40 | **KEEP (caution): FPP 0.40** |
 
 ## What each check does
 1. **Gaia DR4 RV scatter** (`gaia_rv.py`). Gaia DR4 publishes per-star RV scatter statistics (`vari_rad_vel_statistics` / epoch RV summary). A stellar companion on a few-day orbit gives K of tens of km/s, inflating the scatter well above the per-epoch errors. We compare the excess scatter with the K expected for 1 MJ, 13 MJ and 0.1 Msun companions.

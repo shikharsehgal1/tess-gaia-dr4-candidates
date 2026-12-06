@@ -21,7 +21,11 @@ def one(r):
         t = np.concatenate(T); f = np.concatenate(F); o = np.argsort(t); t, f = t[o], f[o]
         # mask transits while detrending
         ph = np.abs(((t - t00) / P0 + 0.5) % 1 - 0.5) * P0
-        fl = flatten(t, f, method='biweight', window_length=max(0.75, 3.5 * d0), break_tolerance=0.5)
+        intr = ph < 0.75 * d0
+        tr = flatten(t, np.where(intr, np.nan, f), method='biweight', window_length=max(0.75, 3.5 * d0),
+                     break_tolerance=0.5, return_trend=True)[1]
+        g = np.isfinite(tr); tr = np.interp(t, t[g], tr[g])
+        fl = f / tr
         ok = np.isfinite(fl); t, fl, ph = t[ok], fl[ok], ph[ok]
         w = ph < 3 * d0; t, fl = t[w], fl[w]
         # mid-baseline epoch

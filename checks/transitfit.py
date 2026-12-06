@@ -62,3 +62,15 @@ if __name__=='__main__':
     d=d[d.get('err',pd.Series([np.nan]*len(d))).isna()] if 'err' in d else d
     d['rho_tr_med']=[x[1] for x in d.rho_transit]; d['rho_tr_lo']=[x[0] for x in d.rho_transit]; d['rho_tr_hi']=[x[2] for x in d.rho_transit]
     print(d[['tic','P','rp_rs','Rp_RJ','a_rs','a_rs_err','b','b_err','rho_tr_lo','rho_tr_med','rho_tr_hi','rho_tic','e_rho_tic','rho_ratio','rho_tension_sig','grazing','R_tic','M_tic']].round(3).to_string(index=False))
+    # post-processing: stellar density from a/R*, tension with TIC, verdict
+    G_=6.674e-11
+    d=pd.read_csv('checks/transitfit.csv')
+    d['rho_best']=3*np.pi*d.a_rs**3/(G_*(d.P*86400)**2)/1000
+    d['rho_err']=d.rho_best*3*d.a_rs_err/d.a_rs
+    d['tension_sig']=(d.rho_best-d.rho_tic)/np.hypot(d.rho_err,d.e_rho_tic)
+    d['b_report']=np.where(d.b_err>1,'~0 (unconstrained, <~0.7)',d.b.round(2).astype(str)+' ± '+d.b_err.round(2).astype(str))
+    d['verdict']=np.where(d.grazing,'FLAG: grazing geometry (b+k>1), V-shaped; EB more likely',
+                  np.where(d.tension_sig.abs()>3,'FLAG: density mismatch >3σ',
+                  np.where(d.tension_sig.abs()>2,'WARN: density mismatch 2-3σ','PASS: shape consistent with host star')))
+    d.to_csv('checks/transitfit.csv',index=False)
+    print(d[['tic','rp_rs','Rp_RJ','b_report','rho_best','rho_err','rho_tic','tension_sig','verdict']].round(2).to_string(index=False))

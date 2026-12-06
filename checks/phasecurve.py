@@ -9,6 +9,7 @@ def one(r):
     tic=int(r['tic']); P=r['P']; t0=r['T0_BJD']-2457000; T14=r['T14_h']/24
     try:
         T,F=[],[]
+        # NOTE: all 7 targets have QLP FFI data only (raw SAP flux); amplitudes are systematics-limited
         for u in G.uris(tic):
             try: t,f,s=G.load(u); T.append(t); F.append(f)
             except Exception: pass

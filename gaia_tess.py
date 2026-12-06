@@ -28,7 +28,9 @@ def load(u):
     r = requests.get(MAST + u, timeout=120); r.raise_for_status()
     with fits.open(io.BytesIO(r.content)) as h:
         d = h[1].data; cols = d.columns.names; sec = h[0].header.get('SECTOR')
-        fc = 'PDCSAP_FLUX' if 'PDCSAP_FLUX' in cols else ('KSPSAP_FLUX' if 'KSPSAP_FLUX' in cols else 'SAP_FLUX')
+        # QLP: use raw SAP_FLUX. KSPSAP_FLUX is spline-flattened without transit masking, which
+        # suppresses transit depths and creates 'shoulders'; we detrend ourselves with transits masked.
+        fc = 'PDCSAP_FLUX' if 'PDCSAP_FLUX' in cols else 'SAP_FLUX'
         t, f, q = np.array(d['TIME'], float), np.array(d[fc], float), np.array(d['QUALITY'])
     ok = np.isfinite(t) & np.isfinite(f) & (q == 0)
     t, f = t[ok], f[ok]
