@@ -82,7 +82,7 @@ refs = r"""\begin{thebibliography}{}
 \bibitem[{Stassun} et~al.(2019)]{Stassun2019} Stassun, K. G., Oelkers, R. J., Paegert, M., et al. 2019, AJ, 158, 138
 \end{thebibliography}"""
 
-doc = r"""\documentclass[RNAAS,linenumbers]{aastex631}
+doc = r"""\documentclass[RNAAS]{aastex631}
 \begin{document}
 \title{Pixel-Level and False-Positive Vetting of Gaia DR4 Transiting Giant-Planet Candidates with TESS: Seven Candidates That Are Not TOIs}
 \author{Shikhar Sehgal}
