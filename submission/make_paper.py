@@ -30,7 +30,7 @@ others_ratio = ratio.drop(lowr)
 
 body = rf"""
 \section{{Introduction}}
-Gaia DR4 \citep{{GaiaDR4}} lists 1,309 transiting-planet candidates (TROIs) from sparse Gaia photometry. \citet{{Binnenfeld2026}} found that 42 of their 362 new candidates show TESS dimming with matching period and timing, and showed six examples, without a source list, localization or false-positive assessment. We vet a magnitude-limited subset individually and report seven giant-planet candidates that are not TESS Objects of Interest (TOIs), community TOIs or known planets; two (TIC 67326516 and 339045240) are among their examples.
+Gaia DR4 \citep{{GaiaDR4}} lists 1,309 transiting-planet candidates (TROIs) from sparse Gaia photometry. \citet{{Binnenfeld2026}} found that 42 of their 362 new candidates show TESS dimming with matching period and timing, and showed six examples, without a source list, localization or false-positive assessment. We vet a magnitude-limited subset individually and report seven giant-planet candidates that are not TESS Objects of Interest (TOIs), community TOIs or known planets; two (TIC 67326516 and 339045240) are among their examples. \citet{{Myung2026}} independently posted five candidates from a similar Gaia--TESS vetting; two (TIC 106734003 and 462737661) are among our seven, and one (TIC 263494778) fails our density check.
 
 \section{{Method and results}}
 We took the 414 TROIs with no known-system match or rejection flag and a \texttt{{vari\_planetary\_transit}} solution, matched them to TIC v8.2 \citep{{Stassun2019}} within 4$''$, and searched the 285 with $T<13.5$. Light curves (raw QLP SAP flux for all seven candidates) were binned to 30\,min, detrended with wotan \citep{{Hippke2019}} with transits masked, and searched with box least squares \citep{{Kovacs2002}} near the Gaia period $P_G$, $2P_G$, $P_G/2$, $3P_G$ and $P_G/3$.
@@ -60,6 +60,7 @@ refs = r"""\begin{thebibliography}{}
 \bibitem[{Kreidberg}(2015)]{Kreidberg2015} Kreidberg, L. 2015, PASP, 127, 1161
 \bibitem[{Lafarga} et~al.(2026)]{Lafarga2026} Lafarga, M., et al. 2026, arXiv:2603.22597
 \bibitem[{Montalto} et~al.(2020)]{Montalto2020} Montalto, M., Borsato, L., Granata, V., et al. 2020, MNRAS, 498, 1726
+\bibitem[{Myung}(2026)]{Myung2026} Myung, W. 2026, Five Prioritized Transiting Giant Exoplanet Candidates from Joint Gaia DR4 and Multi-Sector TESS Photometric Vetting, Zenodo, doi:10.5281/zenodo.24842222
 \bibitem[{Olmschenk} et~al.(2021)]{Olmschenk2021} Olmschenk, G., Silva, S. I., Rau, G., et al. 2021, AJ, 161, 273
 \bibitem[{Pr{\v s}a} et~al.(2022)]{Prsa2022} Pr{\v s}a, A., Kochoska, A., Conroy, K. E., et al. 2022, ApJS, 258, 16
 \bibitem[{Stassun} et~al.(2019)]{Stassun2019} Stassun, K. G., Oelkers, R. J., Paegert, M., et al. 2019, AJ, 158, 138
